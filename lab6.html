@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>SVG — фігури і анімації</title>
+<style>
+  body { background:#f6f6f8; font-family:Arial; padding:20px; }
+  svg { border:1px solid #333; background:white; }
+</style>
+</head>
+<body>
+<h2>SVG — фігури і анімації</h2>
+
+<!-- SVG: x від -1 до 7, y від -4 до 4 -->
+<svg viewBox="-1 -4 8 8" width="840" height="840" xmlns="http://www.w3.org/2000/svg" stroke="black">
+  <g transform="scale(1,-1)">
+
+    <!-- вісь X -->
+    <line x1="-1" y1="0" x2="7" y2="0" stroke="#222" stroke-width="0.03" />
+
+    <!-- вісь Y -->
+    <line x1="0" y1="-4" x2="0" y2="4" stroke="#222" stroke-width="0.03" />
+
+    <!-- Поділки -->
+    <g stroke="#444" stroke-width="0.02" font-size="0.28" fill="#222" transform="scale(1,-1)">
+      <line x1="1" y1="-0.1" x2="1" y2="0.1" /> <text x="1" y="-0.35">1</text>
+      <line x1="2" y1="-0.1" x2="2" y2="0.1" /> <text x="2" y="-0.35">2</text>
+      <line x1="3" y1="-0.1" x2="3" y2="0.1" /> <text x="3" y="-0.35">3</text>
+      <line x1="4" y1="-0.1" x2="4" y2="0.1" /> <text x="4" y="-0.35">4</text>
+      <line x1="5" y1="-0.1" x2="5" y2="0.1" /> <text x="5" y="-0.35">5</text>
+      <line x1="6" y1="-0.1" x2="6" y2="0.1" /> <text x="6" y="-0.35">6</text>
+    </g>
+    <g stroke="#444" stroke-width="0.02" font-size="0.28" fill="#222" transform="scale(1,-1)">
+      <line x1="-0.1" y1="1" x2="0.1" y2="1" /> <text x="0.2" y="1.15">-1</text>
+      <line x1="-0.1" y1="2" x2="0.1" y2="2" /> <text x="0.2" y="2.15">-2</text>
+      <line x1="-0.1" y1="-1" x2="0.1" y2="-1" /> <text x="0.2" y="-0.85">1</text>
+      <line x1="-0.1" y1="-2" x2="0.1" y2="-2" /> <text x="0.2" y="-1.85">2</text>
+    </g>
+
+    <!-- Фігури -->
+    <g fill="#0047ff" stroke="#001" stroke-width="0.03">
+      <rect id="sqA" x="1" y="2" width="1" height="1" />
+      <rect id="sqB_color" x="0" y="1" width="1" height="1" />
+      <rect id="sqC" x="4" y="2" width="1" height="1" />
+      <rect id="sqD_move" x="5" y="1" width="1" height="1" />
+      <rect id="sqE" x="0" y="-1" width="1" height="1" />
+      <rect id="sqF" x="5" y="-1" width="1" height="1" />
+      <rect id="bottomRect_rot" x="2" y="-3" width="2" height="1" />
+    </g>
+
+    <ellipse id="mainEllipse" cx="3" cy="1" rx="2" ry="1" fill="#0047ff" stroke="#001" stroke-width="0.04" />
+    <circle id="leftCircle" cx="2" cy="-1" r="1" fill="#0047ff" stroke="#001" stroke-width="0.04" />
+    <circle id="rightCircle_scale" cx="4" cy="-1" r="1" fill="#0047ff" stroke="#001" stroke-width="0.04" />
+
+  </g>
+
+  <!-- Анімації -->
+  <animate xlink:href="#sqB_color" attributeName="fill" values="#0047ff;#ff3b3b;#0047ff" dur="3s" repeatCount="indefinite" />
+  <animateTransform xlink:href="#sqD_move" attributeName="transform" type="translate" from="0 0" to="-0.6 -0.6" dur="1.2s" repeatCount="indefinite" />
+  <animateTransform xlink:href="#bottomRect_rot" attributeName="transform" type="rotate" from="0 3 -2.5" to="360 3 -2.5" dur="3s" repeatCount="indefinite" />
+  <animateTransform xlink:href="#rightCircle_scale" attributeName="transform" type="scale" from="1 1" to="0.75 0.75" dur="1.5s" repeatCount="indefinite" additive="sum" />
+  <animateTransform xlink:href="#mainEllipse" attributeName="transform" type="skewX" from="0" to="20" dur="2s" repeatCount="indefinite" />
+
+</svg>
+
+<p>SVG з анімаціями</p>
+
+</body>
+</html>
